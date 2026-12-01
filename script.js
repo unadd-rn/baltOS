@@ -67,17 +67,56 @@ const products = [
   }
 ];
 
+const toastBasePrice = 15000;
+const toastSpreads = {
+  chocolate: { name: "Chocolate spread", price: 8000 },
+  peanut: { name: "Peanut butter", price: 7000 },
+  kaya: { name: "Kaya", price: 6000 }
+};
+const toastToppings = {
+  cheese: { name: "Melty cheese", price: 6000 },
+  banana: { name: "Banana", price: 4000 },
+  sprinkles: { name: "Sprinkles", price: 2000 }
+};
+const customToastImage = "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=720&q=82";
 const money = new Intl.NumberFormat("id-ID");
 const cartKey = "melt-and-munch-cart";
 let cart = loadCart();
 let activeFilter = "all";
+
+function getCartProduct(id) {
+  const product = products.find((entry) => entry.id === id);
+  if (product) return product;
+  if (typeof id !== "string") return null;
+
+  const [prefix, spreadId, toppingIds, ...extraParts] = id.split(":");
+  const spread = toastSpreads[spreadId];
+  const selectedToppings = toppingIds ? toppingIds.split(",") : [];
+  if (
+    prefix !== "custom" ||
+    !spread ||
+    extraParts.length > 0 ||
+    selectedToppings.some((toppingId) => !toastToppings[toppingId]) ||
+    new Set(selectedToppings).size !== selectedToppings.length
+  ) return null;
+
+  const names = selectedToppings.map((toppingId) => toastToppings[toppingId].name);
+  return {
+    id,
+    name: "Your custom toast",
+    description: [spread.name, ...names].join(" + "),
+    price: toastBasePrice + spread.price + selectedToppings.reduce((total, toppingId) => total + toastToppings[toppingId].price, 0),
+    image: customToastImage,
+    alt: "Freshly baked bread for your custom toast"
+  };
+}
 
 function loadCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(cartKey) || "[]");
     if (!Array.isArray(saved)) return [];
     return saved.filter((item) =>
-      item && products.some((product) => product.id === item.id) &&
+      item && getCartProduct(item.id) &&
       Number.isInteger(item.quantity) && item.quantity > 0
     );
   } catch (error) {
@@ -125,7 +164,7 @@ function renderProducts(filter = activeFilter) {
 function renderCart() {
   const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
   const totalPrice = cart.reduce((total, item) => {
-    const product = products.find((entry) => entry.id === item.id);
+    const product = getCartProduct(item.id);
     return total + product.price * item.quantity;
   }, 0);
   document.querySelector(".cart-count").textContent = totalItems;
@@ -134,12 +173,13 @@ function renderCart() {
 
   const itemsContainer = document.querySelector(".cart-items");
   itemsContainer.innerHTML = cart.map((item) => {
-    const product = products.find((entry) => entry.id === item.id);
+    const product = getCartProduct(item.id);
     return `
       <div class="cart-line">
         <img src="${product.image}" alt="" loading="lazy">
         <div>
           <h3>${product.name}</h3>
+          ${product.id.startsWith("custom:") ? `<span class="cart-custom-description">${product.description}</span>` : ""}
           <span class="cart-line-price">${formatPrice(product.price)} each</span>
           <div class="quantity-control" aria-label="Quantity of ${product.name}">
             <button type="button" data-quantity="${product.id}" data-change="-1" aria-label="Remove one ${product.name}">−</button>
@@ -165,7 +205,7 @@ function addToCart(id) {
   const count = document.querySelector(".cart-count");
   count.classList.remove("cart-bump");
   requestAnimationFrame(() => count.classList.add("cart-bump"));
-  const product = products.find((entry) => entry.id === id);
+  const product = getCartProduct(id);
   showToast(`${product.name} added to your basket!`);
 }
 
@@ -202,6 +242,32 @@ function setCartOpen(open) {
 document.querySelector("#year").textContent = new Date().getFullYear();
 renderProducts();
 renderCart();
+
+function updateBuilderSummary() {
+  const spreadId = document.querySelector('input[name="toast-spread"]:checked').value;
+  const selectedToppings = [...document.querySelectorAll('input[name="toast-topping"]:checked')].map((input) => input.value);
+  const spread = toastSpreads[spreadId];
+  const names = [spread.name, ...selectedToppings.map((id) => toastToppings[id].name)];
+  const total = toastBasePrice + spread.price + selectedToppings.reduce((sum, id) => sum + toastToppings[id].price, 0);
+  document.querySelector("#builder-selection").textContent = names.join(" + ");
+  document.querySelector("#builder-total").textContent = formatPrice(total);
+  const preview = document.querySelector(".toast-preview");
+  preview.dataset.spread = spreadId;
+  preview.setAttribute("aria-label", `Toast preview with ${names.join(" and ")}`);
+  preview.querySelectorAll(".toast-layer[data-topping]").forEach((layer) => {
+    layer.classList.toggle("is-visible", selectedToppings.includes(layer.dataset.topping));
+  });
+}
+
+document.querySelector(".builder-choices").addEventListener("change", updateBuilderSummary);
+document.querySelector("#add-custom-toast").addEventListener("click", () => {
+  const spreadId = document.querySelector('input[name="toast-spread"]:checked').value;
+  const toppingIds = [...document.querySelectorAll('input[name="toast-topping"]:checked')]
+    .map((input) => input.value)
+    .sort();
+  addToCart(`custom:${spreadId}:${toppingIds.join(",")}`);
+});
+updateBuilderSummary();
 
 document.querySelector(".filter-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-filter]");

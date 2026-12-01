@@ -93,6 +93,68 @@
         </div>
         <span class="menu-count" aria-live="polite">06 fresh favorites</span>
       </div>
+      <section class="toast-builder" id="toast-builder" aria-labelledby="builder-title">
+        <div class="builder-intro">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR TOAST, YOUR RULES</div>
+          <h3 id="builder-title">Make it a <span>masterpiece.</span></h3>
+          <p>Start with Rp15k golden toast, pick a spread, then pile on your favorites.</p>
+          <div class="toast-preview" role="img" aria-label="Toast preview: chocolate spread">
+            <svg viewBox="0 0 220 175" aria-hidden="true">
+              <ellipse cx="110" cy="158" rx="66" ry="9" fill="#795536" opacity=".14"></ellipse>
+              <path d="M49 142V56C49 28 73 9 110 9s61 19 61 47v86c0 11-7 17-17 17H66c-10 0-17-6-17-17Z" fill="#bd7139" stroke="#965127" stroke-width="3"></path>
+              <path d="M61 138V57c0-22 18-36 49-36s49 14 49 36v81c0 7-4 10-11 10H72c-7 0-11-3-11-10Z" fill="#f3ce83"></path>
+              <path d="M65 87c10-7 16 2 27-4 12-7 17 2 29-3s19 2 26 0 9 2 12 1v57c0 5-3 8-8 8H73c-5 0-8-3-8-8Z" class="toast-spread"></path>
+              <path d="M57 63c0-22 16-39 39-44" fill="none" stroke="#f6d79e" stroke-linecap="round" stroke-width="3" opacity=".8"></path>
+              <g class="toast-layer" data-topping="cheese">
+                <path d="M77 81c1-8 8-12 17-9 5-9 18-8 22 0 8-5 19 0 18 8 9 1 11 11 4 16H83c-8-2-10-10-6-15Z" fill="#ffc94e" stroke="#e9a934" stroke-width="2"></path>
+                <path d="M88 94v8m27-9v12m16-13v8" fill="none" stroke="#e9a934" stroke-linecap="round" stroke-width="3"></path>
+                <circle cx="101" cy="84" r="2" fill="#fff0b3"></circle>
+              </g>
+              <g class="toast-layer" data-topping="banana">
+                <g fill="#ffdf72" stroke="#dbad4e" stroke-width="2">
+                  <circle cx="87" cy="91" r="12"></circle>
+                  <circle cx="111" cy="82" r="12"></circle>
+                  <circle cx="135" cy="92" r="12"></circle>
+                </g>
+                <g fill="#c89139">
+                  <circle cx="87" cy="91" r="3"></circle>
+                  <circle cx="111" cy="82" r="3"></circle>
+                  <circle cx="135" cy="92" r="3"></circle>
+                </g>
+              </g>
+              <g class="toast-layer" data-topping="sprinkles" stroke-linecap="round" stroke-width="4">
+                <path d="m80 104 5-4m9-14 5 3m10 22 5-4m4-32 5 3m11 18 5-4m-48 21 5-3m32-28 5-3m4 31 5 3" fill="none" stroke="#e7765a"></path>
+                <path d="m94 94 5-3m22 13 5-4m-31 16 5-3m24-39 5 3" fill="none" stroke="#5d854c"></path>
+                <path d="m106 76 5 3m-31 39 5-3m52-23 5 3" fill="none" stroke="#f2bc45"></path>
+              </g>
+            </svg>
+            <span class="toast-preview-caption">your toast, layer by layer</span>
+          </div>
+        </div>
+        <div class="builder-choices">
+          <fieldset class="builder-group">
+            <legend>First, choose a spread <span>+ spread price · one only</span></legend>
+            <div class="builder-options">
+              <label class="builder-option"><input type="radio" name="toast-spread" value="chocolate" checked><span class="builder-option-content"><span class="builder-option-icon" aria-hidden="true">🍫</span><span class="builder-option-name">Chocolate</span><span class="builder-option-price">+Rp8k</span></span></label>
+              <label class="builder-option"><input type="radio" name="toast-spread" value="peanut"><span class="builder-option-content"><span class="builder-option-icon" aria-hidden="true">🥜</span><span class="builder-option-name">Peanut butter</span><span class="builder-option-price">+Rp7k</span></span></label>
+              <label class="builder-option"><input type="radio" name="toast-spread" value="kaya"><span class="builder-option-content"><span class="builder-option-icon" aria-hidden="true">🍯</span><span class="builder-option-name">Kaya</span><span class="builder-option-price">+Rp6k</span></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="builder-group">
+            <legend>Then, pile on the good stuff <span>as many as you like</span></legend>
+            <div class="builder-options">
+              <label class="builder-option"><input type="checkbox" name="toast-topping" value="cheese"><span class="builder-option-content"><span class="builder-option-icon" aria-hidden="true">🧀</span><span class="builder-option-name">Melty cheese</span><span class="builder-option-price">+Rp6k</span></span></label>
+              <label class="builder-option"><input type="checkbox" name="toast-topping" value="banana"><span class="builder-option-content"><span class="builder-option-icon" aria-hidden="true">🍌</span><span class="builder-option-name">Banana</span><span class="builder-option-price">+Rp4k</span></span></label>
+              <label class="builder-option"><input type="checkbox" name="toast-topping" value="sprinkles"><span class="builder-option-content"><span class="builder-option-icon" aria-hidden="true">🌈</span><span class="builder-option-name">Sprinkles</span><span class="builder-option-price">+Rp2k</span></span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="builder-summary">
+          <p><strong>Your creation</strong><span id="builder-selection" aria-live="polite"></span></p>
+          <div class="builder-total"><span>Total</span><strong id="builder-total"></strong></div>
+          <button class="button button-primary" id="add-custom-toast" type="button">Add my toast <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
       <div class="product-grid" id="product-grid" aria-live="polite"></div>
       <div class="menu-footer">
         <span>Can’t decide? Get one of each. We won’t judge.</span>
